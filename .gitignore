@@ -1,0 +1,6 @@
+venv/
+Asistente/venv/
+__pycache__/
+*.pyc
+*.dll
+*.bin
