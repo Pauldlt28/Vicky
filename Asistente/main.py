@@ -1,11 +1,14 @@
 # main.py
 
+import logging
 import time
+
+logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 
 from ai.transcripcion import transcribir_audio
 from ai.razonamiento import pensar
 from audio.voz import hablar
-from safety.emergency import detectar_emergencia
+from safety.emergency import detectar_emergencia, disparar_alertas_emergencia
 from safety.silence_monitor import actualizar_interaccion
 from routines.medication import verificar_medicamentos
 
@@ -34,6 +37,7 @@ while True:
     # Detectar emergencias
     if detectar_emergencia(texto):
         hablar("Parece que necesita ayuda. ¿Quiere que avise a su contacto de emergencia?")
+        disparar_alertas_emergencia(texto)
         continue
 
     # Hotword detectada
@@ -46,6 +50,13 @@ while True:
             actualizar_interaccion()
 
             if frase.strip() == "":
+                continue
+
+            if detectar_emergencia(frase):
+                hablar(
+                    "Parece que necesita ayuda. ¿Quiere que avise a su contacto de emergencia?"
+                )
+                disparar_alertas_emergencia(frase)
                 continue
 
             if "gracias" in frase.lower() or "eso es todo" in frase.lower():

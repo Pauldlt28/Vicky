@@ -1,3 +1,4 @@
+.env
 venv/
 Asistente/venv/
 __pycache__/
