@@ -23,7 +23,8 @@ def transcribir_audio():
             condition_on_previous_text=False
         )
 
-        texto = resultado["text"].strip()
+        #texto = resultado["text"].strip()
+        texto = str(resultado.get("text", "")).strip()
         print("Texto detectado:", texto)
         return texto
 
