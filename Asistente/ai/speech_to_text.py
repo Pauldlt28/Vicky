@@ -5,6 +5,10 @@ import os
 model = whisper.load_model("tiny")
 
 def transcribir_audio():
+    """
+    Transcribe el audio de un archivo a texto.
+    """
+
     archivo = "audio.wav"
 
     if not os.path.exists(archivo):
@@ -22,7 +26,7 @@ def transcribir_audio():
             no_speech_threshold=0.2,
             condition_on_previous_text=False
         )
-
+        
         #texto = resultado["text"].strip()
         texto = str(resultado.get("text", "")).strip()
         print("Texto detectado:", texto)

@@ -12,13 +12,12 @@ from pathlib import Path
 _MODELO = Path(__file__).resolve().parent.parent / "modelos" / "vosk-model-small-es-0.42"
 
 print("Cargando modelo Vosk offline...")
+#confirma que el modelo existe y esta completo.
 if not (_MODELO / "am" / "final.mdl").is_file():
     raise FileNotFoundError(
         f"No se encontró el modelo Vosk completo en {_MODELO}. "
-        "Descarga y descomprime vosk-model-small-es-0.42.zip desde "
-        "https://alphacephei.com/vosk/models (debe incluir la carpeta am/ con final.mdl)."
-    )
-model = Model(str(_MODELO))
+    )  
+model = Model(str(_MODELO)) 
 recognizer = KaldiRecognizer(model, 16000)
 
 audio_queue = queue.Queue()

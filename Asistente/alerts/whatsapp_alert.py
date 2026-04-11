@@ -126,14 +126,3 @@ def notificar_emergencia_async(frase_detectada: str) -> None:
     threading.Thread(target=_worker, name="whatsapp-emergencia", daemon=True).start()
 
 #--------------------------------------------------------------------
-#prueba manual para enviar una alerta de emergencia
-
-if __name__ == "__main__":
-    import logging
-    import time
-
-    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
-    print("Iniciando prueba manual (usa la misma config de .env que el asistente)...")
-    notificar_emergencia_async("Me caí en la cocina y no puedo levantarme.")
-    time.sleep(3)
-    print("Prueba finalizada.")
