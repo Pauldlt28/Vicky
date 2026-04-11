@@ -66,25 +66,4 @@ while True:
             respuesta = pensar(frase)
             print(f"Respuesta generada: '{respuesta}'")
             hablar(respuesta)
-            """
-            frase = transcribir_audio()  # <<< DIRECTO DESDE MICROFONO
-            actualizar_interaccion()
-
-            if frase.strip() == "":
-                continue
-
-            if detectar_emergencia(frase):
-                hablar(
-                    "Parece que necesita ayuda. ¿Quiere que avise a su contacto de emergencia?"
-                )
-                disparar_alertas_emergencia(frase)
-                continue
-
-            if "gracias" in frase.lower() or "eso es todo" in frase.lower():
-                hablar("De acuerdo, estaré atenta por si me necesitas.")
-                break
-
-            # Procesar solicitud
-            respuesta = pensar(frase)
-            hablar(respuesta)
-            """
+            
